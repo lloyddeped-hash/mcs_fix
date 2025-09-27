@@ -1,0 +1,61 @@
+# Configuration file for Earthquake Spatio-Temporal Analysis System
+
+# Spatial analysis parameters
+spatial:
+  grid_resolution: 50                    # Grid size for spatial analysis
+  dbscan_eps_km: [25, 50, 100]          # DBSCAN epsilon values in kilometers
+  dbscan_min_samples: 5                  # Minimum samples for DBSCAN clustering
+
+# Temporal analysis parameters
+temporal:
+  window_days: 30                        # Time window for rate calculations (days)
+  magnitude_completeness: 4.0            # Magnitude of completeness for G-R analysis
+
+# Dobrovolsky-Megathrust Radius Equation parameters
+dobrovolsky:
+  coefficient: 0.414                     # Coefficient in the DMRE equation
+  exponent: 2.0                          # Magnitude exponent
+  constant: -1.696                       # Constant term
+
+# Kannan Mathematical Model parameters
+kannan:
+  min_triplet_events: 3                  # Minimum events for triplet analysis
+  max_time_lag_days: 365                 # Maximum time lag for triplets (days)
+
+# Visualization parameters
+visualization:
+  color_schemes:
+    risk_levels:
+      critical: "#d73027"
+      high: "#f46d43" 
+      moderate: "#fdae61"
+      low: "#1a9850"
+    
+    temporal_patterns:
+      swarm: "#d73027"
+      sequence: "#f46d43"
+      isolated: "#1a9850"
+      background: "#377eb8"
+
+# Export settings
+export:
+  artifacts_directory: "artifacts"
+  include_raw_data: true
+  include_analysis_plots: true
+  compression_format: "zip"
+
+# Quality control parameters
+quality_control:
+  min_magnitude: 0.0                     # Minimum magnitude threshold
+  max_depth: 1000.0                      # Maximum depth threshold (km)
+  coordinate_bounds:
+    lat_min: -90.0
+    lat_max: 90.0
+    lon_min: -180.0
+    lon_max: 180.0
+
+# Statistical analysis parameters
+statistics:
+  confidence_level: 0.95                 # Confidence level for statistical tests
+  trend_significance: 0.05               # P-value threshold for trend significance
+  clustering_metrics: ["silhouette", "davies_bouldin"]

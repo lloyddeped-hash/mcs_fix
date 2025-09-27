@@ -1,0 +1,54 @@
+You are an expert researcher and senior software engineer. Perform a rigorous, end-to-end spatio-temporal analysis workflow as follows:
+Inputs
+Methodology source: Earthquake-Prediction.pdf
+Legacy codebases: spatio_temporal_analysis.py and enhanced_spatiotemporal_analysis.py
+Objectives
+Methodology analysis: Extract and clearly summarize the paper’s spatio-temporal methodology (models, assumptions, parameters, evaluation protocol). Identify any ambiguities and state your resolutions.
+Code consolidation: Refactor and merge the two legacy Python files into one production-quality script that implements the paper’s methodology faithfully, with clean APIs and comments.
+Computation & analysis: Implement data ingestion, quality control (e.g., magnitude completeness), spatio-temporal modeling, parameter handling, metrics, and exports.
+Visualization & dashboard: Provide publication-ready plots (maps/heatmaps and time series) and an interactive dashboard (e.g., Streamlit or Plotly Dash) to explore parameters and results.
+Deliverables:
+A single Python file containing the full pipeline (computation + visualization + dashboard).
+An updated manuscript (Markdown or PDF) that:
+a) describes the methodology you implemented,
+b) documents design decisions vs the paper,
+c) explains how to run, reproduce, and extend the code.
+Technical Requirements
+Language: Python 3.9+
+Core stack: pandas, numpy, scipy, matplotlib (or plotly), dashboard with Streamlit (preferred) or Dash.
+Structure: modular functions (ingest, QC, modeling, evaluation, plotting), type hints, docstrings, and clear separation of concerns.
+Config: sensible defaults + YAML/CLI overrides for key parameters (e.g., spatial/temporal bandwidths, grid resolution, thresholds).
+I/O: accept CSV/Parquet catalogs with columns time, latitude, longitude, magnitude[, depth]; save artifacts (plots, grids/arrays) to ./artifacts/.
+Reproducibility: seed control, deterministic outputs where applicable, and a minimal example dataset or mocked runner.
+Quality: PEP8, informative logging, input validation, graceful errors, and inline comments mapping code to the paper’s equations/sections.
+Modeling Checklist (adapt/align to the paper)
+Spatial grid definition and great-circle distance handling.
+Temporal binning/rolling windows.
+Baseline intensity estimator (e.g., KDE) with tunable bandwidths and optional magnitude weighting.
+Paper-specified spatio-temporal model (e.g., ETAS or equivalent), with parameters, kernels, and constraints exactly as described.
+Magnitude completeness (Mc) estimation and Gutenberg–Richter b-value where relevant.
+Evaluation: counts/rates, information gain, or metrics specified by the paper.
+Visualization & Dashboard
+Heatmaps of intensity/hazard over the grid at selected times.
+Time-series of event counts/rates.
+Controls to adjust parameters (bandwidths, thresholds, time window, grid resolution).
+Download buttons for figures and exported arrays.
+Updated Manuscript (Documentation)
+Abstract & scope of the implemented approach.
+Method details: equations, parameter meanings, and any deviations/assumptions.
+Implementation notes: architecture, key modules/functions, and configuration.
+Usage guide: CLI and dashboard instructions with example commands.
+Reproducibility: environment, versions, seeds, and data expectations.
+Limitations & future work.
+Acceptance Criteria
+A single runnable Python script that:
+Executes the full computation pipeline and launches the dashboard.
+Saves plots and outputs to ./artifacts/.
+Exposes CLI flags and/or YAML config.
+An updated manuscript that is self-contained and accurate to the implementation and paper.
+Clear mapping from manuscript → code (comments referencing sections/equations).
+Provide downloadable artifacts for the updated Python code and manuscript.
+Output now:
+The downloadable consolidated Python file, and
+The downloadable updated manuscript,
+followed by a brief summary of what changed from the legacy scripts and how the implementation aligns with the paper.
